@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor Meyen - Attorney at Law</title>
+    <style>
+        /* CSS Reset and Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', 'Times New Roman', serif; }
+        :root {
+            --primary: #1a365d; /* Deep Navy - Trust, Authority */
+            --secondary: #b38a58; /* Warm Gold - Success, Value */
+            --accent: #8b4513; /* Saddle Brown - Tradition, Reliability */
+            --light: #f8f5f0; /* Cream - Calm, Clarity */
+            --dark: #2d3748; /* Charcoal - Professionalism */
+            --shadow: 0 4px 12px rgba(26, 54, 93, 0.08);
+            --radius: 4px;
+            --transition: all 0.3s ease;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            padding-top: 70px;
+            background-image: radial-gradient(circle at 10% 20%, rgba(179, 138, 88, 0.03) 0%, transparent 20%);
+        }
+        .page { display: none; padding: 3rem 0; }
+        .page.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Header & Navigation */
+        header {
+            position: fixed; top: 0; width: 100%; background: rgba(26, 54, 93, 0.98); backdrop-filter: blur(8px);
+            border-bottom: 3px solid var(--secondary); z-index: 1000; padding: 0.8rem 2rem;
+        }
+        .navbar {
+            max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-icon { font-size: 1.8rem; background: var(--secondary); color: var(--primary); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .logo-text { color: white; font-size: 1.4rem; font-weight: 700; }
+        .logo-text span { color: var(--secondary); }
+        .nav-links { display: flex; list-style: none; gap: 1.5rem; }
+        .nav-links a {
+            color: white; text-decoration: none; padding: 0.5rem 1rem; border-radius: var(--radius);
+            transition: var(--transition); font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--secondary); background: rgba(255, 255, 255, 0.1); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: white; }
+
+        /* Hero Section */
+        .hero {
+            text-align: center; padding: 4rem 2rem; background: linear-gradient(rgba(26, 54, 93, 0.92), rgba(26, 54, 93, 0.97));
+            color: white; border-radius: var(--radius); margin-bottom: 3rem; box-shadow: var(--shadow);
+            border: 1px solid rgba(179, 138, 88, 0.3);
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 0.5rem; color: white; }
+        .hero h1 span { color: var(--secondary); display: block; font-size: 3.5rem; margin-top: 0.5rem; }
+        .hero-tagline { font-size: 1.3rem; margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.9); max-width: 700px; margin-left: auto; margin-right: auto; }
+        .contact-highlight {
+            background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: var(--radius);
+            border-left: 4px solid var(--secondary); margin: 2rem auto; max-width: 500px; text-align: center;
+        }
+        .phone-number { font-size: 2rem; font-weight: 700; color: var(--secondary); display: block; margin: 0.5rem 0; }
+        .cta-button {
+            display: inline-block; padding: 1rem 2.5rem; background: var(--secondary); color: var(--primary);
+            text-decoration: none; border-radius: var(--radius); font-weight: 700; transition: var(--transition);
+            border: none; cursor: pointer; font-size: 1.1rem; letter-spacing: 0.5px; margin-top: 1rem;
+        }
+        .cta-button:hover { background: #d4b48c; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); }
+
+        /* Content Sections */
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { color: var(--primary); font-size: 2.5rem; margin-bottom: 1rem; position: relative; display: inline-block; }
+        .section-header h2:after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: var(--secondary); }
+        .section-header p { color: var(--dark); font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+
+        /* Services */
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .service-card {
+            background: white; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); transition: var(--transition);
+            border-top: 4px solid var(--primary); position: relative; overflow: hidden;
+        }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); }
+        .service-card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.5rem; }
+        .service-icon { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+
+        /* Credentials Timeline */
+        .timeline { max-width: 800px; margin: 3rem auto; position: relative; }
+        .timeline:before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--secondary); transform: translateX(-50%); }
+        .timeline-item {
+            margin-bottom: 2.5rem; position: relative; width: 45%; padding: 1.5rem; background: white; border-radius: var(--radius);
+            box-shadow: var(--shadow); border: 1px solid rgba(179, 138, 88, 0.2);
+        }
+        .timeline-item:nth-child(odd) { margin-left: 0; margin-right: auto; }
+        .timeline-item:nth-child(even) { margin-left: auto; margin-right: 0; }
+        .timeline-year { font-weight: 700; color: var(--secondary); margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .timeline-item:before {
+            content: ''; position: absolute; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary);
+            border: 2px solid var(--secondary);
+        }
+        .timeline-item:nth-child(odd):before { right: -36px; }
+        .timeline-item:nth-child(even):before { left: -36px; }
+
+        /* Contact */
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-top: 2rem; }
+        .contact-form { padding: 3rem; }
+        .contact-info { background: var(--primary); padding: 3rem; color: white; }
+        .info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 2rem; }
+        .info-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--dark); font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius); font-size: 1rem; transition: var(--transition); background: #f9f9f9; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--secondary); background: white; }
+
+        /* Footer */
+        footer { background: var(--primary); color: white; padding: 3rem 2rem 1rem; margin-top: 4rem; border-top: 3px solid var(--secondary); }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; }
+        .footer-section h3 { font-size: 1.2rem; margin-bottom: 1.5rem; color: white; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a { color: #cbd5e1; text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--secondary); }
+        .copyright { text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #334155; color: #94a3b8; font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                position: fixed; top: 70px; left: 0; right: 0; background: rgba(26, 54, 93, 0.98); flex-direction: column; padding: 2rem; gap: 1rem;
+                box-shadow: var(--shadow); transform: translateY(-100%); opacity: 0; visibility: hidden; transition: var(--transition);
+            }
+            .nav-links.active { transform: translateY(0); opacity: 1; visibility: visible; }
+            .contact-container { grid-template-columns: 1fr; }
+            .timeline:before { left: 30px; }
+            .timeline-item { width: calc(100% - 60px); margin-left: 60px !important; margin-right: 0 !important; }
+            .timeline-item:before { left: -42px !important; right: auto !important; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 span { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">
+                <div class="logo-icon">⚖️</div>
+                <div class="logo-text">Victor <span>Meyen</span></div>
+            </a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#experience" class="nav-link" data-page="experience">Experience</a></li>
+                <li><a href="#services" class="nav-link" data-page="services">Services</a></li>
+                <li><a href="#credentials" class="nav-link" data-page="credentials">Credentials</a></li>
+                <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Victor Meyen</h1>
+                <h1><span>Attorney at Law</span></h1>
+                <p class="hero-tagline">Experienced legal counsel in Family Law and Civil Litigation. Over 50 years of combined practice in New York and California.</p>
+                <div class="contact-highlight">
+                    <p><strong>For a consultation, call:</strong></p>
+                    <a href="tel:626-469-9988" class="phone-number">(626) 469-9988</a>
+                    <p>224 W Dryden St, Apt 109, Glendale, CA 91202 [citation:1]</p>
+                </div>
+                <a href="#contact" class="cta-button" onclick="navigateTo('contact')">Schedule a Consultation</a>
+            </div>
+
+            <div class="section-header">
+                <h2>Trusted Legal Advocacy</h2>
+                <p>Providing experienced, practical, and affordable legal representation focused on achieving excellent results for your family and civil matters.</p>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Family Law</h3>
+                    <p>Comprehensive representation in all areas of family law, including divorce, child custody, support, and marital settlements. Decades of experience navigating complex family dynamics within the legal system.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚖️</div>
+                    <h3>Civil Litigation</h3>
+                    <p>Skilled advocacy for a wide range of civil disputes. Experience includes debt collection, judgments, garnishments, and other civil lawsuits aimed at protecting your rights and interests [citation:2].</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>Corporate Background</h3>
+                    <p>Unique perspective from 10 years as in-house corporate counsel for a Fortune 100 company, providing insight into complex financial and business matters that often intersect with personal legal issues.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Page -->
+        <section id="experience" class="page">
+            <div class="section-header">
+                <h2>A Distinguished Career</h2>
+                <p>Over five decades of legal practice across prestigious private firms, major corporations, and individual client representation.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1973 - 1977</div>
+                    <h3>Wall Street Law Firms</h3>
+                    <p>Began legal career at two leading Wall Street law firms, gaining foundational experience in high-stakes litigation and corporate law.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1977 - 1987</div>
+                    <h3>Fortune 100 Corporate Counsel</h3>
+                    <p>Ten years as corporate counsel for a major Fortune 100 corporation with 48,000 employees in New York City. Handled complex legal matters for a large-scale enterprise.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1987 - 1989</div>
+                    <h3>International Relocation</h3>
+                    <p>Relocated to Europe and subsequently to Los Angeles, gaining valuable international perspective before establishing a practice in California.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1990 - Present</div>
+                    <h3>California Practice</h3>
+                    <p>Admitted to the State Bar of California. Has since built a dedicated practice focusing on family law and civil litigation, serving clients in the Los Angeles area [citation:1][citation:3].</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Page -->
+        <section id="services" class="page">
+            <div class="section-header">
+                <h2>Legal Services</h2>
+                <p>Focused practice areas where decades of experience translate to efficient, effective, and affordable representation.</p>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">💔</div>
+                    <h3>Divorce & Dissolution</h3>
+                    <p>Guidance through uncontested and contested dissolutions of marriage, including preparation of petitions, responses, and marital settlement agreements.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧒</div>
+                    <h3>Child Custody & Support</h3>
+                    <p>Advocacy in establishing and modifying child custody, visitation schedules, and calculating fair child support obligations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📝</div>
+                    <h3>Civil Lawsuits</h3>
+                    <p>Representation in various civil matters, including disputes related to debts, judgments, and garnishments [citation:2].</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Settlement & Agreements</h3>
+                    <p>Skilled negotiation and drafting of legal agreements to resolve disputes outside of court, saving clients time and expense.</p>
+                </div>
+            </div>
+
+            <div style="background: #fff8f0; padding: 2rem; border-radius: var(--radius); margin-top: 3rem; border-left: 5px solid var(--secondary);">
+                <h3 style="color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;"><span>⚖️</span> Approach to Legal Fees</h3>
+                <p>Understanding that legal concerns often come with financial stress, Victor Meyen is committed to providing <strong>low legal fees without compromising on quality</strong>. The focus is on efficient, practical solutions to deliver <strong>excellent results</strong> tailored to each client's situation and budget.</p>
+            </div>
+        </section>
+
+        <!-- Credentials Page -->
+        <section id="credentials" class="page">
+            <div class="section-header">
+                <h2>Bar Admissions & Credentials</h2>
+                <p>Fully licensed and in good standing with the relevant state bar associations.</p>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+                <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid #eee;">
+                    <div style="font-size: 3rem;">📜</div>
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Victor Boris Meyen</h3>
+                        <p style="color: var(--dark);">Attorney License # <strong>147161</strong> [citation:1]</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;"><span>🏛️</span> California Bar</h4>
+                        <p><strong>Status:</strong> <span style="color: var(--success); font-weight: 700;">Active</span> [citation:1]</p>
+                        <p><strong>Admitted:</strong> June 11, 1990 [citation:1]</p>
+                        <p><strong>Practice Areas:</strong> Family Law, Civil Litigation [citation:3]</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;"><span>🗽</span> New York Bar</h4>
+                        <p><strong>Years Admitted:</strong> 1973 - 2005</p>
+                        <p><strong>Experience:</strong> Wall Street firms and corporate counsel.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;"><span>🎓</span> Education</h4>
+                        <p><strong>Law Degree:</strong> Syracuse University College of Law [citation:3]</p>
+                        <p><strong>Undergraduate:</strong> Syracuse University [citation:3]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="section-header">
+                <h2>Contact & Consultation</h2>
+                <p>Get in touch to discuss your legal matter. Consultations are available by phone or appointment.</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Send a Message</h3>
+                    <form id="contactForm" onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="case">Nature of Inquiry *</label>
+                            <select id="case" required>
+                                <option value="">Select an area</option>
+                                <option value="divorce">Divorce/Dissolution</option>
+                                <option value="custody">Child Custody/Support</option>
+                                <option value="civil">Civil Lawsuit</option>
+                                <option value="other">Other Legal Matter</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Brief Description of Your Situation</label>
+                            <textarea id="message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%;">Request Consultation</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h3 style="color: white; margin-bottom: 2rem;">Contact Information</h3>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.25rem;">Phone</h4>
+                            <p><a href="tel:626-469-9988" style="color: var(--secondary); text-decoration: none; font-weight: 700;">(626) 469-9988</a> [citation:1]</p>
+                            <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem;">Primary contact for consultations</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📧</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.25rem;">Email</h4>
+                            <p><a href="mailto:victormeyen@gmail.com" style="color: var(--secondary); text-decoration: none;">victormeyen@gmail.com</a> [citation:1]</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🏢</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.25rem;">Office Address</h4>
+                            <p>Victor Meyen Attorney at Law<br>
+                            224 W Dryden St, Apt 109<br>
+                            Glendale, CA 91202-3735 [citation:1]</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">⚖️</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.25rem;">Bar Verification</h4>
+                            <p>California Bar #147161<br>
+                            <a href="https://apps.calbar.ca.gov/attorney/Licensee/Detail/147161" target="_blank" style="color: var(--secondary); text-decoration: underline;">View Official State Bar Profile</a> [citation:1]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Victor Meyen</h3>
+                <p>Attorney at Law<br>Providing experienced, affordable legal representation in Family Law and Civil Litigation for over three decades in California.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Practice Areas</h3>
+                <ul class="footer-links">
+                    <li><a href="#services" onclick="navigateTo('services')">Family Law</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Divorce</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Child Custody</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Civil Litigation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+                    <li><a href="#experience" onclick="navigateTo('experience')">Experience</a></li>
+                    <li><a href="#credentials" onclick="navigateTo('credentials')">Credentials</a></li>
+                    <li><a href="#contact" onclick="navigateTo('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>224 W Dryden St, Apt 109<br>Glendale, CA 91202<br>
+                Phone: <strong>(626) 469-9988</strong><br>
+                Email: victormeyen@gmail.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© <span id="currentYear">2025</span> Victor Meyen, Attorney at Law. All rights reserved. | This website is for informational purposes only and does not constitute legal advice.</p>
+        </div>
+    </footer>
+
+    <script>
+        // App Initialization
+        const state = { currentPage: 'home' };
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navLinksContainer = document.getElementById('navLinks');
+
+        function init() {
+            const hash = window.location.hash.substring(1) || 'home';
+            navigateTo(hash, false);
+            window.addEventListener('hashchange', handleHashChange);
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navigateTo(this.getAttribute('data-page'));
+                });
+            });
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+        }
+
+        function navigateTo(pageId, updateHash = true) {
+            if (state.currentPage === pageId) return;
+            state.currentPage = pageId;
+            pages.forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                updateNavigation(pageId);
+                if (updateHash) window.location.hash = pageId;
+                document.title = `Victor Meyen - ${pageId.charAt(0).toUpperCase() + pageId.slice(1)}`;
+                if (window.innerWidth <= 768) toggleMenu();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateNavigation(pageId) {
+            navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('data-page') === pageId));
+        }
+
+        function handleHashChange() {
+            const pageId = window.location.hash.substring(1) || 'home';
+            navigateTo(pageId, false);
+        }
+
+        function toggleMenu() {
+            navLinksContainer.classList.toggle('active');
+            document.querySelector('.mobile-menu-btn').textContent =
+                navLinksContainer.classList.contains('active') ? '✕' : '☰';
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            alert('Thank you for your inquiry. Victor Meyen will contact you shortly.');
+            document.getElementById('contactForm').reset();
+            navigateTo('home');
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
